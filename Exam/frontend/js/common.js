@@ -1,5 +1,5 @@
 // ====== Common Config ======
-const API_BASE = "http://localhost:5000/api"; // Backend API URL
+const API_BASE = "https://codevision-lqov.onrender.com"
 const SOCKET_URL = "http://localhost:5000";   // Socket.IO server
 
 // Connect to Socket.IO

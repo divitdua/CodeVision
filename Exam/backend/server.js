@@ -20,15 +20,28 @@ const User = require("./models/User");
 
 const app = express();
 const server = http.createServer(app);
+
+const configuredOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const corsOrigin = (origin, callback) => {
+  if (!origin || configuredOrigins.length === 0 || configuredOrigins.includes(origin)) {
+    return callback(null, true);
+  }
+  return callback(new Error("Origin not allowed by CORS"));
+};
+
 const io = new Server(server, {
   cors: {
-    origin: "*",
+    origin: corsOrigin,
     methods: ["GET", "POST"],
   },
 });
 
 // Middleware
-app.use(cors());
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
 // Routes
@@ -38,11 +51,9 @@ app.use("/api/logs", logRoutes);
 app.use("/api/run", runRoutes); 
 app.use("/api/exams", examRoutes);
 
-// MongoDB connection
-mongoose
-  .connect("mongodb://127.0.0.1:27017/mydb")
-  .then(() => console.log("✅ MongoDB connected"))
-  .catch((err) => console.log("❌ MongoDB error:", err));
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 
 
@@ -98,7 +109,11 @@ app.post("/api/login", async (req, res) => {
         }
 
         // 4. Create a secure token (Keep the secret key safe in your .env file!)
-        const secretKey = process.env.JWT_SECRET || "fallback_secret_dev_key";
+        const secretKey = process.env.JWT_SECRET ||
+          (process.env.NODE_ENV === "production" ? null : "fallback_secret_dev_key");
+        if (!secretKey) {
+          return res.status(500).json({ message: "JWT_SECRET is not configured." });
+        }
         const token = jwt.sign(
             { userId: user._id, username: user.username }, 
             secretKey, 
@@ -222,6 +237,23 @@ io.on("connection", (socket) => {
 
 // Start server
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, () =>
-  console.log(`🚀 Server + Socket.IO running on http://localhost:${PORT}`)
-);
+const mongoUri =
+  process.env.MONGO_URI ||
+  process.env.MONGODB_URI ||
+  "mongodb://127.0.0.1:27017/mydb";
+
+async function startServer() {
+  try {
+    await mongoose.connect(mongoUri);
+    console.log("MongoDB connected");
+
+    server.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server + Socket.IO running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
