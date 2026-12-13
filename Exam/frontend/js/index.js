@@ -4,7 +4,7 @@ const socket = io("http://localhost:5000", { query: { token } });
 
 // Navigate to create room page
 function goToCreate() {
-  window.location.href = "create.html";
+  window.location.href = "./Exam/frontend/create.html";
 }
 
 // Navigate to join room page
