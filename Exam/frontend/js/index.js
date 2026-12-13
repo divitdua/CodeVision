@@ -1,7 +1,3 @@
-// ✅ Ensure socket uses temporary token
-const token = localStorage.getItem("authToken");
-const socket = io(SOCKET_URL, { query: { token } });
-
 // Navigate to create room page
 function goToCreate() {
   window.location.href = "./Exam/frontend/create.html";
@@ -12,7 +8,15 @@ function goToJoin() {
   window.location.href = "./Exam/frontend/join.html";
 }
 
-// Test Socket.IO connection
-socket.on("connect", () => {
-  console.log("✅ Connected to Socket.IO server with ID:", socket.id);
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("create_room")?.addEventListener("click", goToCreate);
+  document.getElementById("join_room")?.addEventListener("click", goToJoin);
+
+  if (typeof io !== "undefined") {
+    const token = localStorage.getItem("authToken");
+    const indexSocket = io(SOCKET_URL, { query: { token } });
+    indexSocket.on("connect", () => {
+      console.log("Connected to Socket.IO server with ID:", indexSocket.id);
+    });
+  }
 });

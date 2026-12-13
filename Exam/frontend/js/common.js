@@ -3,7 +3,10 @@ const API_BASE = "https://codevision-lqov.onrender.com";
 const SOCKET_URL = "https://codevision-lqov.onrender.com";
 
 // Connect to Socket.IO
-const socket = io(SOCKET_URL);
+let socket = null;
+if (typeof io !== "undefined") {
+  socket = io(SOCKET_URL);
+}
 
 // ====== TEMPORARY TOKEN SETUP FOR DEV ======
 if (!localStorage.getItem("authToken")) {

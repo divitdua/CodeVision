@@ -6,7 +6,7 @@ async function createExamRoom() {
     const userId = localStorage.getItem("userId") || "testUserId";
 
     // API call to create a new exam room
-    const response = await apiPost("/rooms", {
+    const response = await apiPost("/api/rooms", {
       name: "Exam Room",
       type: "exam",
       teacherId: userId  // placeholder, backend ignores it
@@ -31,7 +31,12 @@ async function createExamRoom() {
 
   } catch (error) {
     console.error("Room creation error:", error);
-    alert("Failed to create room. Check console.");
+    const message =
+      error.response?.data?.error ||
+      error.response?.data?.message ||
+      error.message ||
+      "Unknown error";
+    alert(`Failed to create room: ${message}`);
   }
 }
 
