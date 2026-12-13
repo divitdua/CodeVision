@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ✅ Use temporary token from common.js
   const token = localStorage.getItem("authToken");
-  const socket = io("http://localhost:5000");
+  const socket = io(SOCKET_URL);
   const roomId = localStorage.getItem("roomId");
 
   const roomIdEl = document.getElementById("roomId");
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   downloadCodesBtn.addEventListener("click", async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/exams/${roomId}/download-codes`, {
+      const response = await axios.get(`${API_BASE}/api/exams/${roomId}/download-codes`, {
         headers: { Authorization: `Bearer ${token}` },
         responseType: "blob",
       });

@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (roomPassDisplay) roomPassDisplay.textContent = roomPass;
 
   // Socket setup
-  const socket = io("http://localhost:5000", { query: { roomId, token } });
+  const socket = io(SOCKET_URL, { query: { roomId, token } });
 
   socket.on("connect", () => {
     console.log("🟢 Socket connected:", socket.id);
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const outputBox = document.getElementById("output");
     outputBox.textContent = "Running...";
     try {
-      const response = await axios.post("http://localhost:5000/api/run/run", { code, language }, {
+      const response = await axios.post(`${API_BASE}/api/run/run`, { code, language }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       outputBox.textContent = response.data.output || "No output";
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const code = editor.getValue();
     const language = languageSelect.value;
     try {
-      await axios.post(`http://localhost:5000/api/exams/${roomId}/submit`, {
+      await axios.post(`${API_BASE}/api/exams/${roomId}/submit`, {
         code,
         language,
         studentName: userName

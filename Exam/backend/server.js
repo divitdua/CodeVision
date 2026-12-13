@@ -240,7 +240,7 @@ const PORT = process.env.PORT || 5000;
 const mongoUri =
   process.env.MONGO_URI ||
   process.env.MONGODB_URI ||
-  "mongodb://127.0.0.1:27017/mydb";
+  "mongodb+srv://divitdua_db_user:nIiP11k6k1vdx8od@cluster0.lcx1ntv.mongodb.net/";
 
 async function startServer() {
   try {

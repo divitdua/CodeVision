@@ -1,6 +1,6 @@
 // ✅ Ensure socket uses temporary token
 const token = localStorage.getItem("authToken");
-const socket = io("http://localhost:5000", { query: { token } });
+const socket = io(SOCKET_URL, { query: { token } });
 
 // Navigate to create room page
 function goToCreate() {
