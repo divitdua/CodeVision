@@ -16,7 +16,7 @@ async function joinRoom() {
     if (!userId) userId = "testUserId";
 
     // Call backend API to join room
-    const response = await apiPost(`/rooms/${roomId}/join`, {
+    const response = await apiPost(`/api/rooms/${roomId}/join`, {
       userId // only send userId
     });
 
@@ -37,10 +37,13 @@ async function joinRoom() {
 
   } catch (err) {
     console.error("Join room error:", err);
-    errorMsg.textContent = "Invalid Room ID or server error.";
+    errorMsg.textContent =
+      err.response?.data?.message ||
+      err.response?.data?.error ||
+      "Invalid Room ID or server error.";
     errorMsg.classList.remove("hidden");
   }
 }
 
 // Bind join button
-document.getElementById("joinBtn").addEventListener("click", joinRoom);
+document.getElementById("login_join")?.addEventListener("click", joinRoom);
