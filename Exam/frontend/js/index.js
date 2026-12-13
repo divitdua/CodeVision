@@ -9,7 +9,7 @@ function goToCreate() {
 
 // Navigate to join room page
 function goToJoin() {
-  window.location.href = "join.html";
+  window.location.href = "./Exam/frontend/join.html";
 }
 
 // Test Socket.IO connection
